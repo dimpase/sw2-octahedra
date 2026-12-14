@@ -25,11 +25,11 @@ def cusp_set():
     return [INF,*sorted(points)]
 
 
-def lorentz(z, height=0):
+def lorentz(z, height=0, *, translation=(3, 2)):
     if z is INF:
         return (1,0,0,1)
-    # The following translation puts the polyhedron in the saved SW2 frame.
-    x,y=z[0]+3,z[1]+2
+    # Translate the displayed cusp coordinates into the integral SW2 frame.
+    x,y=z[0]+translation[0],z[1]+translation[1]
     k=x*x+y*y+height*height
     v=(k+1,2*x,2*y,k-1)
     scale=lcm(*(f.denominator for f in v))

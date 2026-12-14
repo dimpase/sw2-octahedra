@@ -6,6 +6,8 @@ A **528-chamber counterexample** to Conjecture 7.11 of Allcock, Devlin, Felikson
 python3 counterexample.py
 ```
 
+An **864-chamber example** also rules out tilings by a mixture of whole octahedra and the 528-chamber polyhedron. It contains no copy of the latter, and its boundary forces 20 octahedra where only 18 fit by volume. Every proper ideal right-angled subpolyhedron of this example has an octahedral tiling. [Construction, proof and replay commands](MIXED_TILINGS.md)
+
 ## Smallest sizes
 
 The exhaustive search found **29 isometry types** with **at most 252 chambers**. All 29 admit tilings by whole regular ideal octahedra. Each has a tiling certificate.
@@ -75,12 +77,15 @@ python3 verify.py results/other-counterexamples.toml.gz --check results/other-co
 
 ## Allowing angles of π/4
 
-```sh
-julia --startup-file=no search.jl 144 angles.toml raw-even
-python3 verify.py angles.toml --write angle-results.json
-```
+Every ideal arithmetic Coxeter polyhedron with dihedral angles of even order and at least one π/4 edge has an SW2 embedding. Through 168 SW2 chambers there are 112 such isometry types and four all-right types in the same class. All 116 triangulate face-to-face by the ideal tetrahedron with cusps 0, 1, i and ∞. The smallest example requiring a nonreflective gluing is an ideal cube of index 60. [Proof, cube coordinates and census](EVEN_ANGLES.md)
 
-Within SW2, the search found **46 isometry types** with angles drawn from {π/2, π/4} at index at most 144. Four are right-angled and 42 have an angle of π/4. The smallest new example is an ideal tetrahedron made of 12 SW2 chambers. Its cusp triangles have angles π/2, π/4, π/4. These 42 examples fall outside the hypotheses of Conjecture 7.11. The broader classification across ambient reflection groups is among the questions in [§8 of the paper](https://arxiv.org/html/2609.05349v1#S8).
+To replay the exact tetrahedral certificates, including the three larger right-angled examples, run
+
+```sh
+python3 even_tetrahedra.py results/even-168.toml.gz \
+  results/counterexample-528.toml.gz results/other-counterexamples.toml.gz \
+  --check results/even-triangulations.json.gz
+```
 
 This command repeats the tiling test using only the cusp coordinates for one representative of each geometric type.
 
